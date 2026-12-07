@@ -19,3 +19,12 @@
 
 // Footer year: set in the browser so the footer can stay pre-rendered and cached.
 document.querySelectorAll('.mk-year').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+// Header shadow once the page scrolls.
+(function () {
+  var header = document.querySelector('.mk-header');
+  if (!header) return;
+  var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
