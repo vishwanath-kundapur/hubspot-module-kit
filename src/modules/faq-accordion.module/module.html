@@ -1,0 +1,34 @@
+{# FAQ accordion: native <details>, works without JavaScript #}
+{% set bg = module.background %}
+<section class="mk-section mk-faq{% if bg == 'surface' %} mk-section--surface{% elif bg == 'dark' %} mk-section--dark{% endif %}">
+  <div class="mk-container mk-faq__in">
+    {% if module.heading %}
+      <div class="mk-head">
+        {% if module.eyebrow %}<span class="mk-eyebrow">{{ module.eyebrow }}</span>{% endif %}
+        <h2>{{ module.heading }}</h2>
+        {% if module.intro %}<p>{{ module.intro }}</p>{% endif %}
+      </div>
+    {% endif %}
+    <div class="mk-faq__list">
+      {% for item in module.items %}
+        <details class="mk-faq__item"{% if loop.first %} open{% endif %}>
+          <summary>{{ item.question }}<span class="mk-faq__icon" aria-hidden="true"></span></summary>
+          <div class="mk-faq__answer">{{ item.answer }}</div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+  {% if module.schema %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for item in module.items %}
+        { "@type": "Question", "name": {{ item.question|tojson }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer|striptags|tojson }} } }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+    </script>
+  {% endif %}
+</section>

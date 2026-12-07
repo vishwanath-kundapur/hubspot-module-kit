@@ -1,0 +1,85 @@
+/* Module Kit · base styles. Colours, fonts and spacing come from theme-overrides.css. */
+:root {
+  --mk-primary: #ff5c35; --mk-secondary: #213343; --mk-accent: #00bda5; --mk-text: #33475b;
+  --mk-bg: #ffffff; --mk-surface: #f5f8fa; --mk-font-heading: Poppins, sans-serif; --mk-font-body: Inter, sans-serif;
+  --mk-max: 1180px; --mk-section: 96px; --mk-radius: 14px; --mk-line: rgba(33, 51, 67, .12);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--mk-bg); color: var(--mk-text); font: 17px/1.65 var(--mk-font-body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--mk-primary); }
+h1, h2, h3, h4 { font-family: var(--mk-font-heading); color: var(--mk-secondary); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1 { font-size: clamp(38px, 5.4vw, 64px); }
+h2 { font-size: clamp(30px, 3.6vw, 44px); }
+h3 { font-size: 21px; }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 3px solid var(--mk-accent); outline-offset: 3px; }
+.mk-skip { position: absolute; left: -999px; top: 8px; background: var(--mk-secondary); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 100; }
+.mk-skip:focus { left: 8px; }
+.mk-container { max-width: var(--mk-max); margin: 0 auto; padding: 0 24px; }
+.mk-section { padding: var(--mk-section) 0; }
+.mk-section--surface { background: var(--mk-surface); }
+.mk-section--dark { background: var(--mk-secondary); color: #e6edf3; }
+.mk-section--dark h1, .mk-section--dark h2, .mk-section--dark h3 { color: #fff; }
+.mk-eyebrow { display: inline-block; font: 600 13px/1.4 var(--mk-font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--mk-primary); margin-bottom: 14px; }
+.mk-head { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+.mk-head p { font-size: 19px; opacity: .85; }
+.mk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+.mk-btn--primary { background: var(--mk-primary); color: #fff; box-shadow: 0 8px 24px color-mix(in srgb, var(--mk-primary) 30%, transparent); }
+.mk-btn--primary:hover { transform: translateY(-2px); }
+.mk-btn--ghost { border-color: currentColor; color: var(--mk-secondary); background: transparent; }
+.mk-section--dark .mk-btn--ghost { color: #fff; }
+.mk-btn--light { background: #fff; color: var(--mk-secondary); }
+
+/* HubSpot drag-and-drop grid (dnd_section / dnd_column / dnd_row output) */
+.row-fluid { display: flex; flex-wrap: wrap; width: 100%; }
+.row-fluid [class*="span"] { min-height: 1px; width: 100%; }
+@media (min-width: 768px) {
+  .row-fluid .span1 { width: 8.333%; } .row-fluid .span2 { width: 16.666%; } .row-fluid .span3 { width: 25%; }
+  .row-fluid .span4 { width: 33.333%; } .row-fluid .span5 { width: 41.666%; } .row-fluid .span6 { width: 50%; }
+  .row-fluid .span7 { width: 58.333%; } .row-fluid .span8 { width: 66.666%; } .row-fluid .span9 { width: 75%; }
+  .row-fluid .span10 { width: 83.333%; } .row-fluid .span11 { width: 91.666%; } .row-fluid .span12 { width: 100%; }
+}
+.dnd-section > .row-fluid { max-width: var(--mk-max); margin: 0 auto; }
+
+/* Header + footer */
+.mk-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--mk-bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--mk-line); }
+.mk-header__in { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 24px; }
+.mk-logo { font: 700 22px var(--mk-font-heading); color: var(--mk-secondary); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.mk-logo img { max-height: 40px; width: auto; }
+.mk-nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+.mk-nav a { color: var(--mk-secondary); text-decoration: none; font-weight: 500; }
+.mk-nav a:hover { color: var(--mk-primary); }
+.mk-menu-btn { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; color: var(--mk-secondary); }
+@media (max-width: 860px) {
+  .mk-menu-btn { display: inline-grid; place-items: center; }
+  .mk-nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--mk-bg); border-bottom: 1px solid var(--mk-line); display: none; }
+  .mk-nav.is-open { display: block; }
+  .mk-nav ul { flex-direction: column; gap: 0; padding: 8px 24px 20px; }
+  .mk-nav a { display: block; padding: 12px 0; }
+  .mk-header .mk-btn { display: none; }
+}
+.mk-footer { background: var(--mk-secondary); color: #b8c6d3; padding: 56px 0 40px; font-size: 15px; }
+.mk-footer__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+.mk-footer .mk-logo { color: #fff; }
+.mk-footer a { color: #fff; }
+
+/* HubSpot's built-in Logo and Button modules in the header and footer */
+.mk-header__in > div:first-child { flex: 0 0 auto; }
+.mk-header img,
+.mk-header .hs-image-widget,
+.mk-header [class*="logo"] img { height: 44px !important; max-height: 44px; width: auto !important; max-width: 220px; object-fit: contain; display: block; }
+.mk-footer img,
+.mk-footer [class*="logo"] img { height: 36px !important; max-height: 36px; width: auto !important; max-width: 200px; object-fit: contain; }
+.mk-header__in > div:last-child a,
+.mk-header a.button,
+.mk-header .hs-button { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--mk-primary); color: #fff !important; font-weight: 600; font-size: 15px; text-decoration: none !important; transition: transform .2s; }
+.mk-header__in > div:last-child a:hover,
+.mk-header a.button:hover { transform: translateY(-2px); }
+@media (max-width: 860px) { .mk-header__in > div:last-child a, .mk-header a.button { display: none; } }
+
+/* Simple page title used by the Contact template */
+.mk-page-title { padding: clamp(40px, 6vw, 72px) 0 8px; text-align: center; }
+.mk-page-title h1 { margin: 0 0 12px; font-family: var(--mk-font-heading); color: var(--mk-secondary); font-size: clamp(32px, 5vw, 48px); line-height: 1.15; }
+.mk-page-title p, .mk-page-title span { color: var(--mk-text); font-size: 18px; margin: 0 auto; max-width: 640px; display: block; }

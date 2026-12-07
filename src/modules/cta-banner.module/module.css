@@ -1,0 +1,8 @@
+.mk-cta-wrap { padding-top: calc(var(--mk-section) / 2); padding-bottom: calc(var(--mk-section) / 2); }
+.mk-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(32px, 5vw, 60px); border-radius: calc(var(--mk-radius) * 1.5); color: #fff; position: relative; overflow: hidden; }
+.mk-cta::after { content: ""; position: absolute; width: 360px; height: 360px; right: -120px; top: -160px; border-radius: 50%; background: rgba(255, 255, 255, .12); pointer-events: none; }
+.mk-cta--primary { background: var(--mk-primary); }
+.mk-cta--dark { background: var(--mk-secondary); }
+.mk-cta h2 { color: #fff; margin-bottom: 8px; max-width: 640px; }
+.mk-cta p { margin: 0; opacity: .9; font-size: 18px; }
+.mk-cta .mk-btn { position: relative; z-index: 1; }

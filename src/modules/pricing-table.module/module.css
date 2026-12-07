@@ -1,0 +1,19 @@
+.mk-pricing__toggle { display: inline-flex; gap: 4px; padding: 4px; margin-top: 12px; border-radius: 999px; background: var(--mk-surface); border: 1px solid var(--mk-line); }
+.mk-pricing__toggle button { border: 0; background: none; padding: 10px 20px; border-radius: 999px; font: 600 15px var(--mk-font-body); color: var(--mk-text); cursor: pointer; }
+.mk-pricing__toggle button[aria-pressed="true"] { background: var(--mk-secondary); color: #fff; }
+.mk-pricing__toggle em { font-style: normal; font-size: 12px; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--mk-accent); color: #fff; }
+.mk-pricing__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: stretch; }
+.mk-plan { position: relative; display: flex; flex-direction: column; padding: 34px 30px; border-radius: var(--mk-radius); background: var(--mk-bg); border: 1px solid var(--mk-line); }
+.mk-plan--featured { border: 2px solid var(--mk-primary); box-shadow: 0 24px 50px rgba(33, 51, 67, .14); transform: translateY(-8px); }
+.mk-plan__badge { position: absolute; top: -14px; left: 30px; padding: 4px 12px; border-radius: 999px; background: var(--mk-primary); color: #fff; font-size: 13px; font-weight: 600; }
+.mk-plan__desc { opacity: .8; min-height: 3.3em; }
+.mk-plan__price { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 22px; }
+.mk-plan__amount { font: 700 46px/1 var(--mk-font-heading); color: var(--mk-secondary); }
+.mk-plan__per { opacity: .7; }
+.mk-plan__features { list-style: none; margin: 0 0 28px; padding: 0; flex: 1; }
+.mk-plan__features li { position: relative; padding: 8px 0 8px 30px; border-top: 1px solid var(--mk-line); }
+.mk-plan__features li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 12px; height: 7px; border-left: 2px solid var(--mk-accent); border-bottom: 2px solid var(--mk-accent); transform: rotate(-45deg); }
+.mk-plan .mk-btn { width: 100%; }
+.mk-section--dark .mk-plan { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); }
+.mk-section--dark .mk-plan__amount { color: #fff; }
+@media (max-width: 760px) { .mk-plan--featured { transform: none; } }

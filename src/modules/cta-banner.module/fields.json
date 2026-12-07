@@ -1,0 +1,57 @@
+[
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Ready to see where your revenue comes from?"
+  },
+  {
+    "type": "text",
+    "name": "text",
+    "label": "Text",
+    "default": "Book a 20-minute demo and we'll walk through your own data."
+  },
+  {
+    "type": "text",
+    "name": "button_label",
+    "label": "Button text",
+    "default": "Book a demo"
+  },
+  {
+    "type": "link",
+    "name": "button_link",
+    "label": "Button link",
+    "default": {
+      "url": {
+        "href": "#demo",
+        "type": "EXTERNAL",
+        "content_id": null
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    },
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS"
+    ]
+  },
+  {
+    "type": "choice",
+    "name": "style",
+    "label": "Style",
+    "default": "primary",
+    "display": "select",
+    "choices": [
+      [
+        "primary",
+        "Primary colour"
+      ],
+      [
+        "dark",
+        "Dark"
+      ]
+    ]
+  }
+]

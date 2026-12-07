@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubSpot Module Kit · Live demo</title>
+<meta name="description" content="Static preview of the HubSpot Module Kit theme: hero, feature grid, pricing table, testimonial slider, FAQ, CTA and contact form modules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*__THEME_CSS__*/
+
+/* ---- demo-only helpers (not part of the theme) ---- */
+.demo-bar { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; padding: 9px 16px; background: #0f1b26; color: #cfdbe6; font: 13px/1.4 Inter, sans-serif; }
+.demo-bar b { color: #fff; }
+.demo-bar label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: #fff; }
+.demo-bar a { color: #ffb199; }
+.demo-bar + .mk-header { top: 38px; }
+html { scroll-padding-top: 130px; }
+@media (max-width: 700px) { .demo-bar + .mk-header { top: 58px; } }
+.show-modules [data-module] { position: relative; outline: 2px dashed color-mix(in srgb, var(--mk-primary) 70%, transparent); outline-offset: -8px; }
+.show-modules [data-module]::before { content: attr(data-module); position: absolute; top: 14px; left: 14px; z-index: 5; padding: 3px 10px; border-radius: 6px; background: var(--mk-primary); color: #fff; font: 600 12px ui-monospace, Consolas, monospace; }
+.demo-form .hs-form-field { margin-bottom: 18px; }
+.demo-form .demo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 520px) { .demo-form .demo-row { grid-template-columns: 1fr; } }
+.demo-thanks { display: none; padding: 20px; border-radius: 10px; background: color-mix(in srgb, var(--mk-accent) 14%, #fff); color: var(--mk-secondary); font-weight: 600; }
+.mk-logo__mark { width: 30px; height: 30px; border-radius: 9px; background: var(--mk-primary); display: inline-grid; place-items: center; }
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="note">
+  <span><b>HubSpot Module Kit</b> · static preview of the theme with its default content</span>
+  <label><input type="checkbox" id="outlineToggle"> Show module names</label>
+  <a href="https://github.com/" target="_blank" rel="noopener">View code ↗</a>
+</div>
+
+<a class="mk-skip" href="#main-content">Skip to content</a>
+<header class="mk-header">
+  <div class="mk-container mk-header__in">
+    <a class="mk-logo" href="#"><span class="mk-logo__mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></span>Lumen</a>
+    <button class="mk-menu-btn" aria-expanded="false" aria-controls="mk-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="mk-nav" id="mk-nav" aria-label="Main">
+      <ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#customers">Customers</a></li><li><a href="#faq">FAQ</a></li></ul>
+    </nav>
+    <a class="mk-btn mk-btn--primary" href="#demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- hero.module -->
+<section class="mk-section mk-hero mk-hero--split" data-module="hero.module">
+  <div class="mk-container mk-hero__grid">
+    <div class="mk-hero__copy">
+      <span class="mk-eyebrow">Marketing analytics for growing teams</span>
+      <h1>Turn every visit into a qualified lead</h1>
+      <div class="mk-hero__body"><p>Lumen connects your website, CRM and campaigns so you always know which channel brings in revenue.</p></div>
+      <div class="mk-hero__actions">
+        <a class="mk-btn mk-btn--primary" href="#demo">Book a demo</a>
+        <a class="mk-btn mk-btn--ghost" href="#pricing">See pricing</a>
+      </div>
+    </div>
+    <div class="mk-hero__media">
+      <div class="mk-hero__placeholder" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- feature-grid.module -->
+<section class="mk-section mk-features mk-section--surface" id="features" data-module="feature-grid.module">
+  <div class="mk-container">
+    <div class="mk-head">
+      <span class="mk-eyebrow">Features</span>
+      <h2>Everything your team needs in one place</h2>
+      <p>Replace this with a sentence about why these features matter.</p>
+    </div>
+    <ul class="mk-features__grid" style="--mk-cols: 3">
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg></span><h3>Live dashboards</h3><p>See traffic, leads and revenue update in real time.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><h3>Lead scoring</h3><p>Rank every contact by fit and engagement automatically.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14-5l-2 2M4 13a8 8 0 0 0 14 5l2-2M4 4v4h4M20 20v-4h-4"/></svg></span><h3>CRM sync</h3><p>Two-way sync keeps sales and marketing on the same data.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span><h3>Workflows</h3><p>Trigger emails, tasks and alerts without writing code.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg></span><h3>Attribution</h3><p>Know which campaign closed the deal, down to the page.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span><h3>Secure by default</h3><p>SSO, roles and audit logs on every plan.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- pricing-table.module -->
+<section class="mk-section mk-pricing" id="pricing" data-mk-pricing data-period="monthly" data-module="pricing-table.module">
+  <div class="mk-container">
+    <div class="mk-head">
+      <span class="mk-eyebrow">Pricing</span>
+      <h2>Simple plans that grow with you</h2>
+      <p>Start free. Upgrade when your team is ready.</p>
+      <div class="mk-pricing__toggle" role="group" aria-label="Billing period">
+        <button type="button" data-period-btn="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-period-btn="yearly" aria-pressed="false">Yearly <em>Save 20%</em></button>
+      </div>
+    </div>
+    <div class="mk-pricing__grid">
+      <article class="mk-plan">
+        <h3>Starter</h3><p class="mk-plan__desc">For small teams getting set up.</p>
+        <p class="mk-plan__price"><span class="mk-plan__amount" data-monthly="$0" data-yearly="$0">$0</span><span class="mk-plan__per">/ month</span></p>
+        <ul class="mk-plan__features"><li>Up to 1,000 contacts</li><li>Forms &amp; landing pages</li><li>Email support</li></ul>
+        <a class="mk-btn mk-btn--ghost" href="#demo">Start free</a>
+      </article>
+      <article class="mk-plan mk-plan--featured">
+        <span class="mk-plan__badge">Most popular</span>
+        <h3>Growth</h3><p class="mk-plan__desc">For teams running campaigns every week.</p>
+        <p class="mk-plan__price"><span class="mk-plan__amount" data-monthly="$49" data-yearly="$39">$49</span><span class="mk-plan__per">/ month</span></p>
+        <ul class="mk-plan__features"><li>Up to 10,000 contacts</li><li>Workflows &amp; lead scoring</li><li>CRM sync</li><li>Priority support</li></ul>
+        <a class="mk-btn mk-btn--primary" href="#demo">Start 14-day trial</a>
+      </article>
+      <article class="mk-plan">
+        <h3>Scale</h3><p class="mk-plan__desc">For larger teams with custom needs.</p>
+        <p class="mk-plan__price"><span class="mk-plan__amount" data-monthly="$129" data-yearly="$99">$129</span><span class="mk-plan__per">/ month</span></p>
+        <ul class="mk-plan__features"><li>Unlimited contacts</li><li>Custom objects &amp; API</li><li>SSO &amp; audit logs</li><li>Dedicated onboarding</li></ul>
+        <a class="mk-btn mk-btn--ghost" href="#demo">Talk to sales</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- testimonial-slider.module -->
+<section class="mk-section mk-quotes mk-section--surface" id="customers" data-mk-slider aria-roledescription="carousel" aria-label="Teams that switched to Lumen" data-module="testimonial-slider.module">
+  <div class="mk-container">
+    <div class="mk-head"><span class="mk-eyebrow">Customers</span><h2>Teams that switched to Lumen</h2></div>
+    <div class="mk-quotes__track" tabindex="0">
+      <figure class="mk-quote" aria-roledescription="slide" aria-label="1 of 3"><blockquote>“We finally see which campaigns bring in pipeline. Our reporting went from a day to ten minutes.”</blockquote><figcaption><span class="mk-quote__initial" aria-hidden="true">P</span><span><strong>Priya Sharma</strong><br>Head of Marketing, Fieldline</span></figcaption></figure>
+      <figure class="mk-quote" aria-roledescription="slide" aria-label="2 of 3"><blockquote>“Setup took a week, not a quarter. Sales trusts the data again.”</blockquote><figcaption><span class="mk-quote__initial" aria-hidden="true">D</span><span><strong>Daniel Okafor</strong><br>RevOps Lead, Brightpath</span></figcaption></figure>
+      <figure class="mk-quote" aria-roledescription="slide" aria-label="3 of 3"><blockquote>“The lead scoring alone paid for the plan in the first month.”</blockquote><figcaption><span class="mk-quote__initial" aria-hidden="true">M</span><span><strong>Mei Lin</strong><br>Founder, Kitecraft</span></figcaption></figure>
+    </div>
+    <div class="mk-quotes__nav">
+      <button type="button" class="mk-quotes__btn" data-dir="-1" aria-label="Previous testimonial">←</button>
+      <div class="mk-quotes__dots" role="tablist"></div>
+      <button type="button" class="mk-quotes__btn" data-dir="1" aria-label="Next testimonial">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- faq-accordion.module -->
+<section class="mk-section mk-faq" id="faq" data-module="faq-accordion.module">
+  <div class="mk-container mk-faq__in">
+    <div class="mk-head"><span class="mk-eyebrow">FAQ</span><h2>Questions we hear a lot</h2></div>
+    <div class="mk-faq__list">
+      <details class="mk-faq__item" open><summary>How long does setup take?<span class="mk-faq__icon" aria-hidden="true"></span></summary><div class="mk-faq__answer"><p>Most teams are live within a week. We import your contacts and connect your CRM for you.</p></div></details>
+      <details class="mk-faq__item"><summary>Does it work with HubSpot?<span class="mk-faq__icon" aria-hidden="true"></span></summary><div class="mk-faq__answer"><p>Yes. Lumen syncs contacts, companies and deals with HubSpot in both directions.</p></div></details>
+      <details class="mk-faq__item"><summary>Can I cancel anytime?<span class="mk-faq__icon" aria-hidden="true"></span></summary><div class="mk-faq__answer"><p>Yes. Monthly plans can be cancelled at any time from your account settings.</p></div></details>
+      <details class="mk-faq__item"><summary>Is my data secure?<span class="mk-faq__icon" aria-hidden="true"></span></summary><div class="mk-faq__answer"><p>Data is encrypted in transit and at rest, and every plan includes roles and audit logs.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- contact-form.module (the real module embeds a HubSpot form; this demo uses matching markup) -->
+<section class="mk-section mk-contact mk-section--surface" id="demo" data-module="contact-form.module">
+  <div class="mk-container mk-contact__grid">
+    <div>
+      <span class="mk-eyebrow">Get in touch</span>
+      <h2>Talk to our team</h2>
+      <p class="mk-contact__intro">Tell us a little about your team and we'll get back within one business day.</p>
+      <ul class="mk-contact__points"><li>Personal demo with your data</li><li>Help moving from spreadsheets or another CRM</li><li>No credit card needed</li></ul>
+    </div>
+    <div class="mk-contact__card">
+      <form class="hs-form demo-form" id="demoForm" novalidate>
+        <div class="demo-row">
+          <div class="hs-form-field"><label for="f1">First name *</label><input class="hs-input" id="f1" name="firstname" required autocomplete="given-name"></div>
+          <div class="hs-form-field"><label for="f2">Last name</label><input class="hs-input" id="f2" name="lastname" autocomplete="family-name"></div>
+        </div>
+        <div class="hs-form-field"><label for="f3">Work email *</label><input class="hs-input" id="f3" name="email" type="email" required autocomplete="email"><ul class="hs-error-msgs" id="emailErr" aria-live="polite"></ul></div>
+        <div class="hs-form-field"><label for="f4">Team size</label><select class="hs-input" id="f4" name="team_size"><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
+        <div class="hs-form-field"><label for="f5">What would you like to see?</label><textarea class="hs-input" id="f5" name="message"></textarea></div>
+        <button class="hs-button" type="submit">Book my demo</button>
+      </form>
+      <p class="demo-thanks" id="demoThanks" role="status">Thanks! We'll be in touch shortly. (Demo only: nothing was sent.)</p>
+    </div>
+  </div>
+</section>
+
+<!-- cta-banner.module -->
+<section class="mk-section mk-cta-wrap" data-module="cta-banner.module">
+  <div class="mk-container">
+    <div class="mk-cta mk-cta--primary">
+      <div><h2>Ready to see where your revenue comes from?</h2><p>Book a 20-minute demo and we'll walk through your own data.</p></div>
+      <a class="mk-btn mk-btn--light" href="#demo">Book a demo →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="mk-footer">
+  <div class="mk-container mk-footer__in">
+    <a class="mk-logo" href="#">Lumen</a>
+    <nav aria-label="Footer"><a href="#features">Features</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></nav>
+    <p>&copy; <span id="yr"></span> Lumen (sample brand). Built with Module Kit by Vishwanath P.</p>
+  </div>
+</footer>
+
+<script>
+/*__THEME_JS__*/
+
+/* ---- demo-only ---- */
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('outlineToggle').addEventListener('change', function (e) {
+  document.body.classList.toggle('show-modules', e.target.checked);
+});
+document.getElementById('demoForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('f3'), err = document.getElementById('emailErr');
+  var first = document.getElementById('f1');
+  err.innerHTML = '';
+  if (!first.value.trim()) { first.focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { err.innerHTML = '<li>Please enter a valid email address.</li>'; email.focus(); return; }
+  this.style.display = 'none';
+  document.getElementById('demoThanks').style.display = 'block';
+});
+</script>
+</body>
+</html>

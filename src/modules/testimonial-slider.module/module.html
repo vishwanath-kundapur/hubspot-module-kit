@@ -1,0 +1,33 @@
+{# Testimonial slider: CSS scroll-snap, with buttons and dots added by module.js #}
+{% set bg = module.background %}
+<section class="mk-section mk-quotes{% if bg == 'surface' %} mk-section--surface{% elif bg == 'dark' %} mk-section--dark{% endif %}" data-mk-slider{% if module.autoplay %} data-autoplay{% endif %} aria-roledescription="carousel" aria-label="{{ module.heading|default('Testimonials') }}">
+  <div class="mk-container">
+    {% if module.heading %}
+      <div class="mk-head">
+        {% if module.eyebrow %}<span class="mk-eyebrow">{{ module.eyebrow }}</span>{% endif %}
+        <h2>{{ module.heading }}</h2>
+        {% if module.intro %}<p>{{ module.intro }}</p>{% endif %}
+      </div>
+    {% endif %}
+    <div class="mk-quotes__track" tabindex="0">
+      {% for t in module.testimonials %}
+        <figure class="mk-quote" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ module.testimonials|length }}">
+          <blockquote>“{{ t.quote }}”</blockquote>
+          <figcaption>
+            {% if t.photo.src %}
+              <img src="{{ t.photo.src }}" alt="" width="56" height="56" loading="lazy">
+            {% else %}
+              <span class="mk-quote__initial" aria-hidden="true">{{ t.author|truncate(1, true, '') }}</span>
+            {% endif %}
+            <span><strong>{{ t.author }}</strong><br>{{ t.role }}</span>
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+    <div class="mk-quotes__nav">
+      <button type="button" class="mk-quotes__btn" data-dir="-1" aria-label="Previous testimonial">←</button>
+      <div class="mk-quotes__dots" role="tablist"></div>
+      <button type="button" class="mk-quotes__btn" data-dir="1" aria-label="Next testimonial">→</button>
+    </div>
+  </div>
+</section>

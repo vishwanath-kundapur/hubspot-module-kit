@@ -1,0 +1,11 @@
+.mk-faq__in { max-width: 820px; }
+.mk-faq__item { border-bottom: 1px solid var(--mk-line); }
+.mk-faq__item summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; cursor: pointer; font: 600 19px/1.4 var(--mk-font-heading); color: var(--mk-secondary); }
+.mk-faq__item summary::-webkit-details-marker { display: none; }
+.mk-faq__icon { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--mk-surface); }
+.mk-faq__icon::before, .mk-faq__icon::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 2px; background: var(--mk-primary); transition: transform .25s; }
+.mk-faq__icon::after { transform: rotate(90deg); }
+.mk-faq__item[open] .mk-faq__icon::after { transform: rotate(0); }
+.mk-faq__answer { padding: 0 48px 22px 0; opacity: .9; }
+.mk-section--dark .mk-faq__item summary { color: #fff; }
+.mk-section--dark .mk-faq__item { border-color: rgba(255, 255, 255, .14); }

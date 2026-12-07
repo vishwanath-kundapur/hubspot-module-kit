@@ -1,0 +1,57 @@
+[
+  {
+    "type": "text",
+    "name": "eyebrow",
+    "label": "Eyebrow",
+    "default": "Get in touch"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Talk to our team"
+  },
+  {
+    "type": "text",
+    "name": "intro",
+    "label": "Intro",
+    "default": "Tell us a little about your team and we'll get back within one business day."
+  },
+  {
+    "type": "form",
+    "name": "form",
+    "label": "HubSpot form",
+    "default": {
+      "response_type": "inline",
+      "message": "Thanks! We'll be in touch shortly."
+    }
+  },
+  {
+    "type": "text",
+    "name": "points",
+    "label": "Points beside the form (one per line)",
+    "default": "Personal demo with your data\nHelp moving from spreadsheets or another CRM\nNo credit card needed",
+    "allow_new_line": true
+  },
+  {
+    "type": "choice",
+    "name": "background",
+    "label": "Section background",
+    "default": "default",
+    "display": "select",
+    "choices": [
+      [
+        "default",
+        "Page"
+      ],
+      [
+        "surface",
+        "Light"
+      ],
+      [
+        "dark",
+        "Dark"
+      ]
+    ]
+  }
+]

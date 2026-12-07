@@ -1,0 +1,91 @@
+[
+  {
+    "type": "text",
+    "name": "eyebrow",
+    "label": "Eyebrow",
+    "default": "FAQ"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Questions we hear a lot"
+  },
+  {
+    "type": "text",
+    "name": "intro",
+    "label": "Intro",
+    "default": ""
+  },
+  {
+    "type": "boolean",
+    "name": "schema",
+    "label": "Add FAQ structured data (SEO)",
+    "default": true,
+    "display": "toggle"
+  },
+  {
+    "type": "group",
+    "name": "items",
+    "label": "Questions",
+    "children": [
+      {
+        "type": "text",
+        "name": "question",
+        "label": "Question",
+        "default": "Question?"
+      },
+      {
+        "type": "richtext",
+        "name": "answer",
+        "label": "Answer",
+        "default": "<p>Answer.</p>"
+      }
+    ],
+    "occurrence": {
+      "min": 1,
+      "max": 20,
+      "sorting_label_field": "items.question",
+      "default": 4
+    },
+    "default": [
+      {
+        "question": "How long does setup take?",
+        "answer": "<p>Most teams are live within a week. We import your contacts and connect your CRM for you.</p>"
+      },
+      {
+        "question": "Does it work with HubSpot?",
+        "answer": "<p>Yes. Lumen syncs contacts, companies and deals with HubSpot in both directions.</p>"
+      },
+      {
+        "question": "Can I cancel anytime?",
+        "answer": "<p>Yes. Monthly plans can be cancelled at any time from your account settings.</p>"
+      },
+      {
+        "question": "Is my data secure?",
+        "answer": "<p>Data is encrypted in transit and at rest, and every plan includes roles and audit logs.</p>"
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "name": "background",
+    "label": "Section background",
+    "default": "default",
+    "display": "select",
+    "choices": [
+      [
+        "default",
+        "Page"
+      ],
+      [
+        "surface",
+        "Light"
+      ],
+      [
+        "dark",
+        "Dark"
+      ]
+    ]
+  }
+]

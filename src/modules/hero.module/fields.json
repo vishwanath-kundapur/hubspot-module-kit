@@ -1,0 +1,125 @@
+[
+  {
+    "type": "text",
+    "name": "eyebrow",
+    "label": "Eyebrow",
+    "default": "Marketing analytics for growing teams"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Turn every visit into a qualified lead"
+  },
+  {
+    "type": "richtext",
+    "name": "description",
+    "label": "Body",
+    "default": "<p>Lumen connects your website, CRM and campaigns so you always know which channel brings in revenue.</p>"
+  },
+  {
+    "type": "text",
+    "name": "primary_label",
+    "label": "Primary button text",
+    "default": "Book a demo"
+  },
+  {
+    "type": "link",
+    "name": "primary_link",
+    "label": "Primary button link",
+    "default": {
+      "url": {
+        "href": "#demo",
+        "type": "EXTERNAL",
+        "content_id": null
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    },
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS"
+    ]
+  },
+  {
+    "type": "text",
+    "name": "secondary_label",
+    "label": "Secondary button text",
+    "default": "See pricing"
+  },
+  {
+    "type": "link",
+    "name": "secondary_link",
+    "label": "Secondary button link",
+    "default": {
+      "url": {
+        "href": "#pricing",
+        "type": "EXTERNAL",
+        "content_id": null
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    },
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS"
+    ]
+  },
+  {
+    "type": "image",
+    "name": "image",
+    "label": "Image",
+    "responsive": true,
+    "resizable": true,
+    "default": {
+      "src": "",
+      "alt": "Product dashboard",
+      "width": 1200,
+      "height": 800,
+      "loading": "lazy",
+      "size_type": "auto"
+    }
+  },
+  {
+    "type": "choice",
+    "name": "layout",
+    "label": "Layout",
+    "default": "split",
+    "display": "select",
+    "choices": [
+      [
+        "split",
+        "Text left, image right"
+      ],
+      [
+        "center",
+        "Centered, image below"
+      ]
+    ]
+  },
+  {
+    "type": "choice",
+    "name": "background",
+    "label": "Section background",
+    "default": "default",
+    "display": "select",
+    "choices": [
+      [
+        "default",
+        "Page"
+      ],
+      [
+        "surface",
+        "Light"
+      ],
+      [
+        "dark",
+        "Dark"
+      ]
+    ]
+  }
+]

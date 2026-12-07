@@ -1,0 +1,154 @@
+[
+  {
+    "type": "text",
+    "name": "eyebrow",
+    "label": "Eyebrow",
+    "default": "Features"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Everything your team needs in one place"
+  },
+  {
+    "type": "text",
+    "name": "intro",
+    "label": "Intro",
+    "default": "Replace this with a sentence about why these features matter."
+  },
+  {
+    "type": "choice",
+    "name": "columns",
+    "label": "Columns",
+    "default": "3",
+    "display": "select",
+    "choices": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "4"
+      ]
+    ]
+  },
+  {
+    "type": "group",
+    "name": "features",
+    "label": "Features",
+    "children": [
+      {
+        "type": "icon",
+        "name": "icon",
+        "label": "Icon",
+        "default": {
+          "name": "chart-line",
+          "unicode": "f201",
+          "type": "SOLID"
+        },
+        "icon_set": "fontawesome-6.4.2"
+      },
+      {
+        "type": "text",
+        "name": "title",
+        "label": "Title",
+        "default": "Feature title"
+      },
+      {
+        "type": "text",
+        "name": "text",
+        "label": "Description",
+        "default": "One or two sentences that explain the benefit, not just the feature."
+      }
+    ],
+    "occurrence": {
+      "min": 1,
+      "max": 12,
+      "sorting_label_field": "features.title",
+      "default": 6
+    },
+    "default": [
+      {
+        "title": "Live dashboards",
+        "text": "See traffic, leads and revenue update in real time.",
+        "icon": {
+          "name": "chart-line",
+          "unicode": "f201",
+          "type": "SOLID"
+        }
+      },
+      {
+        "title": "Lead scoring",
+        "text": "Rank every contact by fit and engagement automatically.",
+        "icon": {
+          "name": "bullseye",
+          "unicode": "f140",
+          "type": "SOLID"
+        }
+      },
+      {
+        "title": "CRM sync",
+        "text": "Two-way sync keeps sales and marketing on the same data.",
+        "icon": {
+          "name": "arrows-rotate",
+          "unicode": "f021",
+          "type": "SOLID"
+        }
+      },
+      {
+        "title": "Workflows",
+        "text": "Trigger emails, tasks and alerts without writing code.",
+        "icon": {
+          "name": "bolt",
+          "unicode": "f0e7",
+          "type": "SOLID"
+        }
+      },
+      {
+        "title": "Attribution",
+        "text": "Know which campaign closed the deal, down to the page.",
+        "icon": {
+          "name": "route",
+          "unicode": "f4d7",
+          "type": "SOLID"
+        }
+      },
+      {
+        "title": "Secure by default",
+        "text": "SSO, roles and audit logs on every plan.",
+        "icon": {
+          "name": "shield-halved",
+          "unicode": "f3ed",
+          "type": "SOLID"
+        }
+      }
+    ]
+  },
+  {
+    "type": "choice",
+    "name": "background",
+    "label": "Section background",
+    "default": "default",
+    "display": "select",
+    "choices": [
+      [
+        "default",
+        "Page"
+      ],
+      [
+        "surface",
+        "Light"
+      ],
+      [
+        "dark",
+        "Dark"
+      ]
+    ]
+  }
+]

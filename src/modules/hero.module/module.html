@@ -1,0 +1,26 @@
+{# Hero banner #}
+{% set bg = module.background %}
+<section class="mk-section mk-hero mk-hero--{{ module.layout }}{% if bg == 'surface' %} mk-section--surface{% elif bg == 'dark' %} mk-section--dark{% endif %}">
+  <div class="mk-container mk-hero__grid">
+    <div class="mk-hero__copy">
+      {% if module.eyebrow %}<span class="mk-eyebrow">{{ module.eyebrow }}</span>{% endif %}
+      <h1>{{ module.heading }}</h1>
+      <div class="mk-hero__body">{{ module.description }}</div>
+      <div class="mk-hero__actions">
+        {% if module.primary_label %}
+          <a class="mk-btn mk-btn--primary" href="{{ module.primary_link.url.href }}"{% if module.primary_link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ module.primary_label }}</a>
+        {% endif %}
+        {% if module.secondary_label %}
+          <a class="mk-btn mk-btn--ghost" href="{{ module.secondary_link.url.href }}"{% if module.secondary_link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ module.secondary_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="mk-hero__media">
+      {% if module.image.src %}
+        <img src="{{ module.image.src }}" alt="{{ module.image.alt }}" width="{{ module.image.width }}" height="{{ module.image.height }}" loading="eager">
+      {% else %}
+        <div class="mk-hero__placeholder" aria-hidden="true"><span></span><span></span><span></span></div>
+      {% endif %}
+    </div>
+  </div>
+</section>

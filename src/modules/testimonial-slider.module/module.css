@@ -1,0 +1,16 @@
+.mk-quotes__track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px; }
+.mk-quotes__track::-webkit-scrollbar { display: none; }
+.mk-quote { flex: 0 0 min(720px, 100%); margin: 0 auto; scroll-snap-align: center; padding: 44px; border-radius: var(--mk-radius); background: var(--mk-bg); border: 1px solid var(--mk-line); text-align: center; }
+.mk-quote blockquote { margin: 0 0 28px; font: 500 clamp(20px, 2.3vw, 26px)/1.45 var(--mk-font-heading); color: var(--mk-secondary); }
+.mk-quote figcaption { display: inline-flex; align-items: center; gap: 14px; text-align: left; font-size: 15px; }
+.mk-quote img, .mk-quote__initial { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.mk-quote__initial { display: inline-grid; place-items: center; background: var(--mk-primary); color: #fff; font: 700 22px var(--mk-font-heading); }
+.mk-quotes__nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; }
+.mk-quotes__btn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--mk-line); background: var(--mk-bg); color: var(--mk-secondary); font-size: 18px; cursor: pointer; }
+.mk-quotes__btn:hover { border-color: var(--mk-primary); color: var(--mk-primary); }
+.mk-quotes__dots { display: flex; gap: 8px; }
+.mk-quotes__dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--mk-line); cursor: pointer; transition: width .25s, background .25s; }
+.mk-quotes__dots button[aria-selected="true"] { width: 28px; border-radius: 5px; background: var(--mk-primary); }
+.mk-section--dark .mk-quote { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12); }
+.mk-section--dark .mk-quote blockquote { color: #fff; }
+@media (max-width: 600px) { .mk-quote { padding: 30px 22px; } }

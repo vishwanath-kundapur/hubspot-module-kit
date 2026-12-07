@@ -1,0 +1,17 @@
+.mk-contact__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+.mk-contact__intro { font-size: 19px; }
+.mk-contact__points { list-style: none; padding: 0; margin: 24px 0 0; }
+.mk-contact__points li { position: relative; padding: 8px 0 8px 32px; }
+.mk-contact__points li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 12px; height: 7px; border-left: 2px solid var(--mk-accent); border-bottom: 2px solid var(--mk-accent); transform: rotate(-45deg); }
+.mk-contact__card { padding: clamp(24px, 3vw, 40px); border-radius: var(--mk-radius); background: var(--mk-bg); border: 1px solid var(--mk-line); box-shadow: 0 24px 50px rgba(33, 51, 67, .1); }
+.mk-contact__empty { margin: 0; padding: 24px; border: 2px dashed var(--mk-line); border-radius: 10px; text-align: center; }
+/* Style the HubSpot form markup to match the theme */
+.mk-contact .hs-form-field { margin-bottom: 18px; }
+.mk-contact .hs-form-field > label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--mk-secondary); }
+.mk-contact .hs-input:not([type="checkbox"]):not([type="radio"]) { width: 100% !important; min-height: 48px; padding: 10px 14px; border: 1px solid var(--mk-line); border-radius: 10px; font: 16px var(--mk-font-body); background: #fff; color: var(--mk-text); }
+.mk-contact textarea.hs-input { min-height: 120px; }
+.mk-contact .hs-input:focus { outline: 3px solid color-mix(in srgb, var(--mk-primary) 30%, transparent); border-color: var(--mk-primary); }
+.mk-contact .hs-error-msgs { list-style: none; padding: 0; margin: 6px 0 0; color: #d93f3f; font-size: 14px; }
+.mk-contact .hs-button { display: inline-flex; min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--mk-primary); color: #fff; font: 600 16px var(--mk-font-body); cursor: pointer; }
+.mk-contact fieldset { max-width: none !important; }
+@media (max-width: 860px) { .mk-contact__grid { grid-template-columns: 1fr; gap: 36px; } }

@@ -1,0 +1,14 @@
+{# CTA banner #}
+<section class="mk-section mk-cta-wrap">
+  <div class="mk-container">
+    <div class="mk-cta mk-cta--{{ module.style }}">
+      <div>
+        <h2>{{ module.heading }}</h2>
+        {% if module.text %}<p>{{ module.text }}</p>{% endif %}
+      </div>
+      {% if module.button_label %}
+        <a class="mk-btn mk-btn--light" href="{{ module.button_link.url.href }}"{% if module.button_link.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ module.button_label }} →</a>
+      {% endif %}
+    </div>
+  </div>
+</section>

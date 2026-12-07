@@ -1,0 +1,11 @@
+<!--
+  templateType: global_partial
+  label: Module Kit footer
+-->
+<footer class="mk-footer">
+  <div class="mk-container mk-footer__in">
+    {% module "footer_logo" path="@hubspot/logo" label="Footer logo" %}
+    {% module "footer_menu" path="@hubspot/simple_menu" label="Footer menu" orientation="horizontal" %}
+    <p>&copy; <span class="mk-year"></span> {{ site_settings.company_name }}. Built with Module Kit.</p>
+  </div>
+</footer>

@@ -1,0 +1,34 @@
+[
+  {
+    "type": "group",
+    "name": "colors",
+    "label": "Colours",
+    "children": [
+      { "type": "color", "name": "primary", "label": "Primary", "default": { "color": "#ff5c35", "opacity": 100 } },
+      { "type": "color", "name": "secondary", "label": "Secondary", "default": { "color": "#213343", "opacity": 100 } },
+      { "type": "color", "name": "accent", "label": "Accent", "default": { "color": "#00bda5", "opacity": 100 } },
+      { "type": "color", "name": "text", "label": "Body text", "default": { "color": "#33475b", "opacity": 100 } },
+      { "type": "color", "name": "background", "label": "Page background", "default": { "color": "#ffffff", "opacity": 100 } },
+      { "type": "color", "name": "surface", "label": "Card / section background", "default": { "color": "#f5f8fa", "opacity": 100 } }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "typography",
+    "label": "Typography",
+    "children": [
+      { "type": "font", "name": "heading_font", "label": "Heading font", "default": { "font": "Poppins", "fallback": "sans-serif", "font_set": "GOOGLE" } },
+      { "type": "font", "name": "body_font", "label": "Body font", "default": { "font": "Inter", "fallback": "sans-serif", "font_set": "GOOGLE" } }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "layout",
+    "label": "Layout",
+    "children": [
+      { "type": "number", "name": "max_width", "label": "Content max width", "default": 1180, "suffix": "px", "min": 900, "max": 1600, "step": 10 },
+      { "type": "number", "name": "section_padding", "label": "Section vertical padding", "default": 96, "suffix": "px", "min": 32, "max": 200, "step": 4 },
+      { "type": "number", "name": "radius", "label": "Corner radius", "default": 14, "suffix": "px", "min": 0, "max": 32, "step": 1 }
+    ]
+  }
+]

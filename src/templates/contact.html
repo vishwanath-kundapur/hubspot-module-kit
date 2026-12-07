@@ -1,0 +1,59 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Module Kit · Contact
+-->
+{% extends "./layouts/base.html" %}
+
+{# Contact page: keeps the normal header and menu, opens with the form. #}
+{% block body %}
+<section class="mk-page-title">
+  <div class="mk-container">
+    {% module "page_title" path="@hubspot/header" label="Page title (H1)" header_type="h1" value="Contact Vishwa Enterprises" %}
+    {% module "page_subtitle" path="@hubspot/text" label="Subtitle" value="Websites, HubSpot CMS and web apps. Get a free, fixed-price quote." %}
+  </div>
+</section>
+
+{% dnd_area "main" label="Main section" %}
+
+  {% dnd_section %}
+    {% dnd_module
+      path="../modules/contact-form.module"
+      eyebrow="Get in touch"
+      heading="Let's talk about your project"
+      intro="Share a few details and I'll reply within one business day with ideas and a fixed-price quote."
+      points="Free quote, no obligation\nReply within one business day\nFixed price before any work starts"
+      background="surface"
+    %}{% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {% dnd_section %}
+    {% dnd_module
+      path="../modules/faq-accordion.module"
+      eyebrow="Before you write"
+      heading="Quick answers"
+      intro="Can't find what you need? Just send a message."
+      schema=true
+      items=[
+        {
+          "question": "How quickly will you reply?",
+          "answer": "<p>Within one business day, Monday to Saturday. Urgent? Mention it in your message.</p>"
+        },
+        {
+          "question": "Is the quote really free?",
+          "answer": "<p>Yes. You get a fixed price and timeline with no obligation to go ahead.</p>"
+        },
+        {
+          "question": "What should I include in my message?",
+          "answer": "<p>What the website is for, roughly how many pages, any sites you like, and your budget and deadline if you know them.</p>"
+        },
+        {
+          "question": "Can we talk on a call or WhatsApp?",
+          "answer": "<p>Of course. Add your phone number to the form and say when suits you.</p>"
+        }
+      ]
+    %}{% end_dnd_module %}
+  {% end_dnd_section %}
+
+{% end_dnd_area %}
+{% endblock body %}

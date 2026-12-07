@@ -1,0 +1,29 @@
+{# Contact form: copy beside any HubSpot form from the portal #}
+{% set bg = module.background %}
+<section class="mk-section mk-contact{% if bg == 'surface' %} mk-section--surface{% elif bg == 'dark' %} mk-section--dark{% endif %}" id="demo">
+  <div class="mk-container mk-contact__grid">
+    <div>
+      {% if module.eyebrow %}<span class="mk-eyebrow">{{ module.eyebrow }}</span>{% endif %}
+      <h2>{{ module.heading }}</h2>
+      {% if module.intro %}<p class="mk-contact__intro">{{ module.intro }}</p>{% endif %}
+      <ul class="mk-contact__points">
+        {% for point in module.points|split('\n') %}
+          {% if point|trim %}<li>{{ point|trim }}</li>{% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="mk-contact__card">
+      {% if module.form.form_id %}
+        {% form
+          form_to_use="{{ module.form.form_id }}"
+          response_response_type="{{ module.form.response_type }}"
+          response_message="{{ module.form.message }}"
+          response_redirect_id="{{ module.form.redirect_id }}"
+          response_redirect_url="{{ module.form.redirect_url }}"
+        %}
+      {% elif is_in_editor %}
+        <p class="mk-contact__empty">Choose a HubSpot form in the module settings.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>

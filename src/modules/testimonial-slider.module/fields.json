@@ -1,0 +1,134 @@
+[
+  {
+    "type": "text",
+    "name": "eyebrow",
+    "label": "Eyebrow",
+    "default": "Customers"
+  },
+  {
+    "type": "text",
+    "name": "heading",
+    "label": "Heading",
+    "default": "Teams that switched to Lumen"
+  },
+  {
+    "type": "text",
+    "name": "intro",
+    "label": "Intro",
+    "default": ""
+  },
+  {
+    "type": "group",
+    "name": "testimonials",
+    "label": "Testimonials",
+    "children": [
+      {
+        "type": "text",
+        "name": "quote",
+        "label": "Quote",
+        "default": "Quote goes here.",
+        "allow_new_line": true
+      },
+      {
+        "type": "text",
+        "name": "author",
+        "label": "Name",
+        "default": "Customer name"
+      },
+      {
+        "type": "text",
+        "name": "role",
+        "label": "Role and company",
+        "default": "Role, Company"
+      },
+      {
+        "type": "image",
+        "name": "photo",
+        "label": "Photo",
+        "default": {
+          "src": "",
+          "alt": "",
+          "width": 96,
+          "height": 96,
+          "loading": "lazy",
+          "size_type": "auto"
+        }
+      }
+    ],
+    "occurrence": {
+      "min": 1,
+      "max": 10,
+      "sorting_label_field": "testimonials.author",
+      "default": 3
+    },
+    "default": [
+      {
+        "quote": "We finally see which campaigns bring in pipeline. Our reporting went from a day to ten minutes.",
+        "role": "Head of Marketing, Fieldline",
+        "photo": {
+          "src": "",
+          "alt": "",
+          "width": 96,
+          "height": 96,
+          "loading": "lazy",
+          "size_type": "auto"
+        },
+        "author": "Priya Sharma"
+      },
+      {
+        "quote": "Setup took a week, not a quarter. Sales trusts the data again.",
+        "role": "RevOps Lead, Brightpath",
+        "photo": {
+          "src": "",
+          "alt": "",
+          "width": 96,
+          "height": 96,
+          "loading": "lazy",
+          "size_type": "auto"
+        },
+        "author": "Daniel Okafor"
+      },
+      {
+        "quote": "The lead scoring alone paid for the plan in the first month.",
+        "role": "Founder, Kitecraft",
+        "photo": {
+          "src": "",
+          "alt": "",
+          "width": 96,
+          "height": 96,
+          "loading": "lazy",
+          "size_type": "auto"
+        },
+        "author": "Mei Lin"
+      }
+    ]
+  },
+  {
+    "type": "boolean",
+    "name": "autoplay",
+    "label": "Autoplay",
+    "default": false,
+    "display": "toggle"
+  },
+  {
+    "type": "choice",
+    "name": "background",
+    "label": "Section background",
+    "default": "default",
+    "display": "select",
+    "choices": [
+      [
+        "default",
+        "Page"
+      ],
+      [
+        "surface",
+        "Light"
+      ],
+      [
+        "dark",
+        "Dark"
+      ]
+    ]
+  }
+]

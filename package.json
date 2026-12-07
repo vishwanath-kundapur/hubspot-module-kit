@@ -1,0 +1,17 @@
+{
+  "name": "hubspot-module-kit",
+  "version": "1.0.0",
+  "description": "A HubSpot CMS starter theme with accessible, drag-and-drop HubL modules.",
+  "private": true,
+  "scripts": {
+    "auth": "hs account auth",
+    "upload": "hs cms upload src hubspot-module-kit",
+    "watch": "hs cms watch src hubspot-module-kit",
+    "demo": "node scripts/build-demo.mjs"
+  },
+  "devDependencies": {
+    "@hubspot/cli": "^7.0.0"
+  },
+  "author": "Vishwanath P",
+  "license": "MIT"
+}

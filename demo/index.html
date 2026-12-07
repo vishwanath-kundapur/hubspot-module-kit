@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubSpot Module Kit · Live demo</title>
+<meta name="description" content="Static preview of the HubSpot Module Kit theme: hero, feature grid, pricing table, testimonial slider, FAQ, CTA and contact form modules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Module Kit · base styles. Colours, fonts and spacing come from theme-overrides.css. */
+:root {
+  --mk-primary: #ff5c35; --mk-secondary: #213343; --mk-accent: #00bda5; --mk-text: #33475b;
+  --mk-bg: #ffffff; --mk-surface: #f5f8fa; --mk-font-heading: Poppins, sans-serif; --mk-font-body: Inter, sans-serif;
+  --mk-max: 1180px; --mk-section: 96px; --mk-radius: 14px; --mk-line: rgba(33, 51, 67, .12);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--mk-bg); color: var(--mk-text); font: 17px/1.65 var(--mk-font-body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--mk-primary); }
+h1, h2, h3, h4 { font-family: var(--mk-font-heading); color: var(--mk-secondary); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1 { font-size: clamp(38px, 5.4vw, 64px); }
+h2 { font-size: clamp(30px, 3.6vw, 44px); }
+h3 { font-size: 21px; }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 3px solid var(--mk-accent); outline-offset: 3px; }
+.mk-skip { position: absolute; left: -999px; top: 8px; background: var(--mk-secondary); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 100; }
+.mk-skip:focus { left: 8px; }
+.mk-container { max-width: var(--mk-max); margin: 0 auto; padding: 0 24px; }
+.mk-section { padding: var(--mk-section) 0; }
+.mk-section--surface { background: var(--mk-surface); }
+.mk-section--dark { background: var(--mk-secondary); color: #e6edf3; }
+.mk-section--dark h1, .mk-section--dark h2, .mk-section--dark h3 { color: #fff; }
+.mk-eyebrow { display: inline-block; font: 600 13px/1.4 var(--mk-font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--mk-primary); margin-bottom: 14px; }
+.mk-head { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+.mk-head p { font-size: 19px; opacity: .85; }
+.mk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+.mk-btn--primary { background: var(--mk-primary); color: #fff; box-shadow: 0 8px 24px color-mix(in srgb, var(--mk-primary) 30%, transparent); }
+.mk-btn--primary:hover { transform: translateY(-2px); }
+.mk-btn--ghost { border-color: currentColor; color: var(--mk-secondary); background: transparent; }
+.mk-section--dark .mk-btn--ghost { color: #fff; }
+.mk-btn--light { background: #fff; color: var(--mk-secondary); }
+
+/* HubSpot drag-and-drop grid (dnd_section / dnd_column / dnd_row output) */
+.row-fluid { display: flex; flex-wrap: wrap; width: 100%; }
+.row-fluid [class*="span"] { min-height: 1px; width: 100%; }
+@media (min-width: 768px) {
+  .row-fluid .span1 { width: 8.333%; } .row-fluid .span2 { width: 16.666%; } .row-fluid .span3 { width: 25%; }
+  .row-fluid .span4 { width: 33.333%; } .row-fluid .span5 { width: 41.666%; } .row-fluid .span6 { width: 50%; }
+  .row-fluid .span7 { width: 58.333%; } .row-fluid .span8 { width: 66.666%; } .row-fluid .span9 { width: 75%; }
+  .row-fluid .span10 { width: 83.333%; } .row-fluid .span11 { width: 91.666%; } .row-fluid .span12 { width: 100%; }
+}
+.dnd-section > .row-fluid { max-width: var(--mk-max); margin: 0 auto; }
+
+/* Header + footer */
+.mk-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--mk-bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--mk-line); }
+.mk-header__in { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 24px; }
+.mk-logo { font: 700 22px var(--mk-font-heading); color: var(--mk-secondary); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.mk-logo img { max-height: 40px; width: auto; }
+.mk-nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+.mk-nav a { color: var(--mk-secondary); text-decoration: none; font-weight: 500; }
+.mk-nav a:hover { color: var(--mk-primary); }
+.mk-menu-btn { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; color: var(--mk-secondary); }
+@media (max-width: 860px) {
+  .mk-menu-btn { display: inline-grid; place-items: center; }
+  .mk-nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--mk-bg); border-bottom: 1px solid var(--mk-line); display: none; }
+  .mk-nav.is-open { display: block; }
+  .mk-nav ul { flex-direction: column; gap: 0; padding: 8px 24px 20px; }
+  .mk-nav a { display: block; padding: 12px 0; }
+  .mk-header .mk-btn { display: none; }
+}
+.mk-footer { background: var(--mk-secondary); color: #b8c6d3; padding: 56px 0 40px; font-size: 15px; }
+.mk-footer__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+.mk-footer .mk-logo { color: #fff; }
+.mk-footer a { color: #fff; }
+
+/* contact-form.module */
+.mk-contact__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+.mk-contact__intro { font-size: 19px; }
+.mk-contact__points { list-style: none; padding: 0; margin: 24px 0 0; }
+.mk-contact__points li { position: relative; padding: 8px 0 8px 32px; }
+.mk-contact__points li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 12px; height: 7px; border-left: 2px solid var(--mk-accent); border-bottom: 2px solid var(--mk-accent); transform: rotate(-45deg); }
+.mk-contact__card { padding: clamp(24px, 3vw, 40px); border-radius: var(--mk-radius); background: var(--mk-bg); border: 1px solid var(--mk-line); box-shadow: 0 24px 50px rgba(33, 51, 67, .1); }
+.mk-contact__empty { margin: 0; padding: 24px; border: 2px dashed var(--mk-line); border-radius: 10px; text-align: center; }
+/* Style the HubSpot form markup to match the theme */
+.mk-contact .hs-form-field { margin-bottom: 18px; }
+.mk-contact .hs-form-field > label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--mk-secondary); }
+.mk-contact .hs-input:not([type="checkbox"]):not([type="radio"]) { width: 100% !important; min-height: 48px; padding: 10px 14px; border: 1px solid var(--mk-line); border-radius: 10px; font: 16px var(--mk-font-body); background: #fff; color: var(--mk-text); }
+.mk-contact textarea.hs-input { min-height: 120px; }
+.mk-contact .hs-input:focus { outline: 3px solid color-mix(in srgb, var(--mk-primary) 30%, transparent); border-color: var(--mk-primary); }
+.mk-contact .hs-error-msgs { list-style: none; padding: 0; margin: 6px 0 0; color: #d93f3f; font-size: 14px; }
+.mk-contact .hs-button { display: inline-flex; min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--mk-primary); color: #fff; font: 600 16px var(--mk-font-body); cursor: pointer; }
+.mk-contact fieldset { max-width: none !important; }
+@media (max-width: 860px) { .mk-contact__grid { grid-template-columns: 1fr; gap: 36px; } }
+
+/* cta-banner.module */
+.mk-cta-wrap { padding-top: calc(var(--mk-section) / 2); padding-bottom: calc(var(--mk-section) / 2); }
+.mk-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(32px, 5vw, 60px); border-radius: calc(var(--mk-radius) * 1.5); color: #fff; position: relative; overflow: hidden; }
+.mk-cta::after { content: ""; position: absolute; width: 360px; height: 360px; right: -120px; top: -160px; border-radius: 50%; background: rgba(255, 255, 255, .12); pointer-events: none; }
+.mk-cta--primary { background: var(--mk-primary); }
+.mk-cta--dark { background: var(--mk-secondary); }
+.mk-cta h2 { color: #fff; margin-bottom: 8px; max-width: 640px; }
+.mk-cta p { margin: 0; opacity: .9; font-size: 18px; }
+.mk-cta .mk-btn { position: relative; z-index: 1; }
+
+/* faq-accordion.module */
+.mk-faq__in { max-width: 820px; }
+.mk-faq__item { border-bottom: 1px solid var(--mk-line); }
+.mk-faq__item summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; cursor: pointer; font: 600 19px/1.4 var(--mk-font-heading); color: var(--mk-secondary); }
+.mk-faq__item summary::-webkit-details-marker { display: none; }
+.mk-faq__icon { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--mk-surface); }
+.mk-faq__icon::before, .mk-faq__icon::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 2px; background: var(--mk-primary); transition: transform .25s; }
+.mk-faq__icon::after { transform: rotate(90deg); }
+.mk-faq__item[open] .mk-faq__icon::after { transform: rotate(0); }
+.mk-faq__answer { padding: 0 48px 22px 0; opacity: .9; }
+.mk-section--dark .mk-faq__item summary { color: #fff; }
+.mk-section--dark .mk-faq__item { border-color: rgba(255, 255, 255, .14); }
+
+/* feature-grid.module */
+.mk-features__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--mk-cols, 3), minmax(0, 1fr)); gap: 24px; }
+.mk-feature { padding: 30px; border-radius: var(--mk-radius); background: var(--mk-bg); border: 1px solid var(--mk-line); transition: transform .25s, box-shadow .25s; }
+.mk-feature:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(33, 51, 67, .1); }
+.mk-feature__icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; margin-bottom: 18px; background: color-mix(in srgb, var(--mk-primary) 12%, transparent); color: var(--mk-primary); }
+.mk-feature__icon svg { width: 22px; height: 22px; }
+.mk-feature__icon svg:not([fill="none"]) { fill: currentColor; }
+.mk-feature p { margin: 0; opacity: .85; }
+.mk-section--dark .mk-feature { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12); }
+@media (max-width: 960px) { .mk-features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .mk-features__grid { grid-template-columns: 1fr; } }
+
+/* hero.module */
+.mk-hero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.mk-hero__body { font-size: 19px; max-width: 540px; }
+.mk-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.mk-hero__media img { border-radius: var(--mk-radius); box-shadow: 0 30px 60px rgba(33, 51, 67, .18); }
+.mk-hero--center .mk-hero__grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+.mk-hero--center .mk-hero__body { margin: 0 auto; }
+.mk-hero--center .mk-hero__actions { justify-content: center; }
+.mk-hero__placeholder { aspect-ratio: 4 / 3; width: 100%; border-radius: var(--mk-radius); background: linear-gradient(150deg, var(--mk-surface), #fff); border: 1px solid var(--mk-line); padding: 28px; display: grid; gap: 16px; align-content: end; box-shadow: 0 30px 60px rgba(33, 51, 67, .12); }
+.mk-hero__placeholder span { display: block; height: 18px; border-radius: 9px; background: color-mix(in srgb, var(--mk-primary) 70%, #fff); }
+.mk-hero__placeholder span:nth-child(2) { width: 70%; background: var(--mk-accent); }
+.mk-hero__placeholder span:nth-child(3) { width: 45%; background: var(--mk-secondary); }
+@media (max-width: 860px) { .mk-hero__grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* pricing-table.module */
+.mk-pricing__toggle { display: inline-flex; gap: 4px; padding: 4px; margin-top: 12px; border-radius: 999px; background: var(--mk-surface); border: 1px solid var(--mk-line); }
+.mk-pricing__toggle button { border: 0; background: none; padding: 10px 20px; border-radius: 999px; font: 600 15px var(--mk-font-body); color: var(--mk-text); cursor: pointer; }
+.mk-pricing__toggle button[aria-pressed="true"] { background: var(--mk-secondary); color: #fff; }
+.mk-pricing__toggle em { font-style: normal; font-size: 12px; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--mk-accent); color: #fff; }
+.mk-pricing__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: stretch; }
+.mk-plan { position: relative; display: flex; flex-direction: column; padding: 34px 30px; border-radius: var(--mk-radius); background: var(--mk-bg); border: 1px solid var(--mk-line); }
+.mk-plan--featured { border: 2px solid var(--mk-primary); box-shadow: 0 24px 50px rgba(33, 51, 67, .14); transform: translateY(-8px); }
+.mk-plan__badge { position: absolute; top: -14px; left: 30px; padding: 4px 12px; border-radius: 999px; background: var(--mk-primary); color: #fff; font-size: 13px; font-weight: 600; }
+.mk-plan__desc { opacity: .8; min-height: 3.3em; }
+.mk-plan__price { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 22px; }
+.mk-plan__amount { font: 700 46px/1 var(--mk-font-heading); color: var(--mk-secondary); }
+.mk-plan__per { opacity: .7; }
+.mk-plan__features { list-style: none; margin: 0 0 28px; padding: 0; flex: 1; }
+.mk-plan__features li { position: relative; padding: 8px 0 8px 30px; border-top: 1px solid var(--mk-line); }
+.mk-plan__features li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 12px; height: 7px; border-left: 2px solid var(--mk-accent); border-bottom: 2px solid var(--mk-accent); transform: rotate(-45deg); }
+.mk-plan .mk-btn { width: 100%; }
+.mk-section--dark .mk-plan { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); }
+.mk-section--dark .mk-plan__amount { color: #fff; }
+@media (max-width: 760px) { .mk-plan--featured { transform: none; } }
+
+/* testimonial-slider.module */
+.mk-quotes__track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px; }
+.mk-quotes__track::-webkit-scrollbar { display: none; }
+.mk-quote { flex: 0 0 min(720px, 100%); margin: 0 auto; scroll-snap-align: center; padding: 44px; border-radius: var(--mk-radius); background: var(--mk-bg); border: 1px solid var(--mk-line); text-align: center; }
+.mk-quote blockquote { margin: 0 0 28px; font: 500 clamp(20px, 2.3vw, 26px)/1.45 var(--mk-font-heading); color: var(--mk-secondary); }
+.mk-quote figcaption { display: inline-flex; align-items: center; gap: 14px; text-align: left; font-size: 15px; }
+.mk-quote img, .mk-quote__initial { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.mk-quote__initial { display: inline-grid; place-items: center; background: var(--mk-primary); color: #fff; font: 700 22px var(--mk-font-heading); }
+.mk-quotes__nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; }
+.mk-quotes__btn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--mk-line); background: var(--mk-bg); color: var(--mk-secondary); font-size: 18px; cursor: pointer; }
+.mk-quotes__btn:hover { border-color: var(--mk-primary); color: var(--mk-primary); }
+.mk-quotes__dots { display: flex; gap: 8px; }
+.mk-quotes__dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--mk-line); cursor: pointer; transition: width .25s, background .25s; }
+.mk-quotes__dots button[aria-selected="true"] { width: 28px; border-radius: 5px; background: var(--mk-primary); }
+.mk-section--dark .mk-quote { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12); }
+.mk-section--dark .mk-quote blockquote { color: #fff; }
+@media (max-width: 600px) { .mk-quote { padding: 30px 22px; } }
+
+
+/* ---- demo-only helpers (not part of the theme) ---- */
+.demo-bar { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; padding: 9px 16px; background: #0f1b26; color: #cfdbe6; font: 13px/1.4 Inter, sans-serif; }
+.demo-bar b { color: #fff; }
+.demo-bar label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: #fff; }
+.demo-bar a { color: #ffb199; }
+.demo-bar + .mk-header { top: 38px; }
+html { scroll-padding-top: 130px; }
+@media (max-width: 700px) { .demo-bar + .mk-header { top: 58px; } }
+.show-modules [data-module] { position: relative; outline: 2px dashed color-mix(in srgb, var(--mk-primary) 70%, transparent); outline-offset: -8px; }
+.show-modules [data-module]::before { content: attr(data-module); position: absolute; top: 14px; left: 14px; z-index: 5; padding: 3px 10px; border-radius: 6px; background: var(--mk-primary); color: #fff; font: 600 12px ui-monospace, Consolas, monospace; }
+.demo-form .hs-form-field { margin-bottom: 18px; }
+.demo-form .demo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 520px) { .demo-form .demo-row { grid-template-columns: 1fr; } }
+.demo-thanks { display: none; padding: 20px; border-radius: 10px; background: color-mix(in srgb, var(--mk-accent) 14%, #fff); color: var(--mk-secondary); font-weight: 600; }
+.mk-logo__mark { width: 30px; height: 30px; border-radius: 9px; background: var(--mk-primary); display: inline-grid; place-items: center; }
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="note">
+  <span><b>HubSpot Module Kit</b> · static preview of the theme with its default content</span>
+  <label><input type="checkbox" id="outlineToggle"> Show module names</label>
+  <a href="https://github.com/" target="_blank" rel="noopener">View code ↗</a>
+</div>
+
+<a class="mk-skip" href="#main-content">Skip to content</a>
+<header class="mk-header">
+  <div class="mk-container mk-header__in">
+    <a class="mk-logo" href="#"><span class="mk-logo__mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></span>Lumen</a>
+    <button class="mk-menu-btn" aria-expanded="false" aria-controls="mk-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="mk-nav" id="mk-nav" aria-label="Main">
+      <ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#customers">Customers</a></li><li><a href="#faq">FAQ</a></li></ul>
+    </nav>
+    <a class="mk-btn mk-btn--primary" href="#demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- hero.module -->
+<section class="mk-section mk-hero mk-hero--split" data-module="hero.module">
+  <div class="mk-container mk-hero__grid">
+    <div class="mk-hero__copy">
+      <span class="mk-eyebrow">Marketing analytics for growing teams</span>
+      <h1>Turn every visit into a qualified lead</h1>
+      <div class="mk-hero__body"><p>Lumen connects your website, CRM and campaigns so you always know which channel brings in revenue.</p></div>
+      <div class="mk-hero__actions">
+        <a class="mk-btn mk-btn--primary" href="#demo">Book a demo</a>
+        <a class="mk-btn mk-btn--ghost" href="#pricing">See pricing</a>
+      </div>
+    </div>
+    <div class="mk-hero__media">
+      <div class="mk-hero__placeholder" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- feature-grid.module -->
+<section class="mk-section mk-features mk-section--surface" id="features" data-module="feature-grid.module">
+  <div class="mk-container">
+    <div class="mk-head">
+      <span class="mk-eyebrow">Features</span>
+      <h2>Everything your team needs in one place</h2>
+      <p>Replace this with a sentence about why these features matter.</p>
+    </div>
+    <ul class="mk-features__grid" style="--mk-cols: 3">
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg></span><h3>Live dashboards</h3><p>See traffic, leads and revenue update in real time.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><h3>Lead scoring</h3><p>Rank every contact by fit and engagement automatically.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14-5l-2 2M4 13a8 8 0 0 0 14 5l2-2M4 4v4h4M20 20v-4h-4"/></svg></span><h3>CRM sync</h3><p>Two-way sync keeps sales and marketing on the same data.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span><h3>Workflows</h3><p>Trigger emails, tasks and alerts without writing code.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg></span><h3>Attribution</h3><p>Know which campaign closed the deal, down to the page.</p></li>
+      <li class="mk-feature"><span class="mk-feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span><h3>Secure by default</h3><p>SSO, roles and audit logs on every plan.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- pricing-table.module -->
+<section class="mk-section mk-pricing" id="pricing" data-mk-pricing data-period="monthly" data-module="pricing-table.module">
+  <div class="mk-container">
+    <div class="mk-head">
+      <span class="mk-eyebrow">Pricing</span>
+      <h2>Simple plans that grow with you</h2>
+      <p>Start free. Upgrade when your team is ready.</p>
+      <div class="mk-pricing__toggle" role="group" aria-label="Billing period">
+        <button type="button" data-period-btn="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-period-btn="yearly" aria-pressed="false">Yearly <em>Save 20%</em></button>
+      </div>
+    </div>
+    <div class="mk-pricing__grid">
+      <article class="mk-plan">
+        <h3>Starter</h3><p class="mk-plan__desc">For small teams getting set up.</p>
+        <p class="mk-plan__price"><span class="mk-plan__amount" data-monthly="$0" data-yearly="$0">$0</span><span class="mk-plan__per">/ month</span></p>
+        <ul class="mk-plan__features"><li>Up to 1,000 contacts</li><li>Forms &amp; landing pages</li><li>Email support</li></ul>
+        <a class="mk-btn mk-btn--ghost" href="#demo">Start free</a>
+      </article>
+      <article class="mk-plan mk-plan--featured">
+        <span class="mk-plan__badge">Most popular</span>
+        <h3>Growth</h3><p class="mk-plan__desc">For teams running campaigns every week.</p>
+        <p class="mk-plan__price"><span class="mk-plan__amount" data-monthly="$49" data-yearly="$39">$49</span><span class="mk-plan__per">/ month</span></p>
+        <ul class="mk-plan__features"><li>Up to 10,000 contacts</li><li>Workflows &amp; lead scoring</li><li>CRM sync</li><li>Priority support</li></ul>
+        <a class="mk-btn mk-btn--primary" href="#demo">Start 14-day trial</a>
+      </article>
+      <article class="mk-plan">
+        <h3>Scale</h3><p class="mk-plan__desc">For larger teams with custom needs.</p>
+        <p class="mk-plan__price"><span class="mk-plan__amount" data-monthly="$129" data-yearly="$99">$129</span><span class="mk-plan__per">/ month</span></p>
+        <ul class="mk-plan__features"><li>Unlimited contacts</li><li>Custom objects &amp; API</li><li>SSO &amp; audit logs</li><li>Dedicated onboarding</li></ul>
+        <a class="mk-btn mk-btn--ghost" href="#demo">Talk to sales</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- testimonial-slider.module -->
+<section class="mk-section mk-quotes mk-section--surface" id="customers" data-mk-slider aria-roledescription="carousel" aria-label="Teams that switched to Lumen" data-module="testimonial-slider.module">
+  <div class="mk-container">
+    <div class="mk-head"><span class="mk-eyebrow">Customers</span><h2>Teams that switched to Lumen</h2></div>
+    <div class="mk-quotes__track" tabindex="0">
+      <figure class="mk-quote" aria-roledescription="slide" aria-label="1 of 3"><blockquote>“We finally see which campaigns bring in pipeline. Our reporting went from a day to ten minutes.”</blockquote><figcaption><span class="mk-quote__initial" aria-hidden="true">P</span><span><strong>Priya Sharma</strong><br>Head of Marketing, Fieldline</span></figcaption></figure>
+      <figure class="mk-quote" aria-roledescription="slide" aria-label="2 of 3"><blockquote>“Setup took a week, not a quarter. Sales trusts the data again.”</blockquote><figcaption><span class="mk-quote__initial" aria-hidden="true">D</span><span><strong>Daniel Okafor</strong><br>RevOps Lead, Brightpath</span></figcaption></figure>
+      <figure class="mk-quote" aria-roledescription="slide" aria-label="3 of 3"><blockquote>“The lead scoring alone paid for the plan in the first month.”</blockquote><figcaption><span class="mk-quote__initial" aria-hidden="true">M</span><span><strong>Mei Lin</strong><br>Founder, Kitecraft</span></figcaption></figure>
+    </div>
+    <div class="mk-quotes__nav">
+      <button type="button" class="mk-quotes__btn" data-dir="-1" aria-label="Previous testimonial">←</button>
+      <div class="mk-quotes__dots" role="tablist"></div>
+      <button type="button" class="mk-quotes__btn" data-dir="1" aria-label="Next testimonial">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- faq-accordion.module -->
+<section class="mk-section mk-faq" id="faq" data-module="faq-accordion.module">
+  <div class="mk-container mk-faq__in">
+    <div class="mk-head"><span class="mk-eyebrow">FAQ</span><h2>Questions we hear a lot</h2></div>
+    <div class="mk-faq__list">
+      <details class="mk-faq__item" open><summary>How long does setup take?<span class="mk-faq__icon" aria-hidden="true"></span></summary><div class="mk-faq__answer"><p>Most teams are live within a week. We import your contacts and connect your CRM for you.</p></div></details>
+      <details class="mk-faq__item"><summary>Does it work with HubSpot?<span class="mk-faq__icon" aria-hidden="true"></span></summary><div class="mk-faq__answer"><p>Yes. Lumen syncs contacts, companies and deals with HubSpot in both directions.</p></div></details>
+      <details class="mk-faq__item"><summary>Can I cancel anytime?<span class="mk-faq__icon" aria-hidden="true"></span></summary><div class="mk-faq__answer"><p>Yes. Monthly plans can be cancelled at any time from your account settings.</p></div></details>
+      <details class="mk-faq__item"><summary>Is my data secure?<span class="mk-faq__icon" aria-hidden="true"></span></summary><div class="mk-faq__answer"><p>Data is encrypted in transit and at rest, and every plan includes roles and audit logs.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- contact-form.module (the real module embeds a HubSpot form; this demo uses matching markup) -->
+<section class="mk-section mk-contact mk-section--surface" id="demo" data-module="contact-form.module">
+  <div class="mk-container mk-contact__grid">
+    <div>
+      <span class="mk-eyebrow">Get in touch</span>
+      <h2>Talk to our team</h2>
+      <p class="mk-contact__intro">Tell us a little about your team and we'll get back within one business day.</p>
+      <ul class="mk-contact__points"><li>Personal demo with your data</li><li>Help moving from spreadsheets or another CRM</li><li>No credit card needed</li></ul>
+    </div>
+    <div class="mk-contact__card">
+      <form class="hs-form demo-form" id="demoForm" novalidate>
+        <div class="demo-row">
+          <div class="hs-form-field"><label for="f1">First name *</label><input class="hs-input" id="f1" name="firstname" required autocomplete="given-name"></div>
+          <div class="hs-form-field"><label for="f2">Last name</label><input class="hs-input" id="f2" name="lastname" autocomplete="family-name"></div>
+        </div>
+        <div class="hs-form-field"><label for="f3">Work email *</label><input class="hs-input" id="f3" name="email" type="email" required autocomplete="email"><ul class="hs-error-msgs" id="emailErr" aria-live="polite"></ul></div>
+        <div class="hs-form-field"><label for="f4">Team size</label><select class="hs-input" id="f4" name="team_size"><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
+        <div class="hs-form-field"><label for="f5">What would you like to see?</label><textarea class="hs-input" id="f5" name="message"></textarea></div>
+        <button class="hs-button" type="submit">Book my demo</button>
+      </form>
+      <p class="demo-thanks" id="demoThanks" role="status">Thanks! We'll be in touch shortly. (Demo only: nothing was sent.)</p>
+    </div>
+  </div>
+</section>
+
+<!-- cta-banner.module -->
+<section class="mk-section mk-cta-wrap" data-module="cta-banner.module">
+  <div class="mk-container">
+    <div class="mk-cta mk-cta--primary">
+      <div><h2>Ready to see where your revenue comes from?</h2><p>Book a 20-minute demo and we'll walk through your own data.</p></div>
+      <a class="mk-btn mk-btn--light" href="#demo">Book a demo →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="mk-footer">
+  <div class="mk-container mk-footer__in">
+    <a class="mk-logo" href="#">Lumen</a>
+    <nav aria-label="Footer"><a href="#features">Features</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></nav>
+    <p>&copy; <span id="yr"></span> Lumen (sample brand). Built with Module Kit by Vishwanath P.</p>
+  </div>
+</footer>
+
+<script>
+// Mobile menu toggle for the Module Kit header.
+(function () {
+  var btn = document.querySelector('.mk-menu-btn');
+  var nav = document.getElementById('mk-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      nav.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+  });
+})();
+
+/* pricing-table.module */
+// Monthly / yearly switch for every pricing table on the page.
+document.querySelectorAll('[data-mk-pricing]').forEach(function (section) {
+  var buttons = section.querySelectorAll('[data-period-btn]');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var period = btn.getAttribute('data-period-btn');
+      section.setAttribute('data-period', period);
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      section.querySelectorAll('.mk-plan__amount').forEach(function (el) {
+        el.textContent = el.getAttribute('data-' + period);
+      });
+    });
+  });
+});
+
+/* testimonial-slider.module */
+// Previous / next buttons, dots and optional autoplay for every testimonial slider on the page.
+document.querySelectorAll('[data-mk-slider]').forEach(function (root) {
+  var track = root.querySelector('.mk-quotes__track');
+  var slides = Array.prototype.slice.call(root.querySelectorAll('.mk-quote'));
+  var dotsWrap = root.querySelector('.mk-quotes__dots');
+  if (!track || slides.length === 0) return;
+  var current = 0;
+
+  var dots = slides.map(function (_, i) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('role', 'tab');
+    d.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+    d.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(d);
+    return d;
+  });
+
+  function mark(i) {
+    current = i;
+    dots.forEach(function (d, k) { d.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+  }
+  function go(i) {
+    var n = (i + slides.length) % slides.length;
+    track.scrollTo({ left: slides[n].offsetLeft - track.offsetLeft - (track.clientWidth - slides[n].clientWidth) / 2, behavior: 'smooth' });
+    mark(n);
+  }
+
+  root.querySelectorAll('.mk-quotes__btn').forEach(function (b) {
+    b.addEventListener('click', function () { go(current + Number(b.getAttribute('data-dir'))); });
+  });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+  });
+
+  // keep the dots in step when people swipe
+  var t;
+  track.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var mid = track.scrollLeft + track.clientWidth / 2 + track.offsetLeft;
+      var best = 0, dist = Infinity;
+      slides.forEach(function (s, i) {
+        var d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid);
+        if (d < dist) { dist = d; best = i; }
+      });
+      mark(best);
+    }, 80);
+  });
+  mark(0);
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (root.hasAttribute('data-autoplay') && !reduce) {
+    var timer = setInterval(function () { go(current + 1); }, 6000);
+    root.addEventListener('pointerenter', function () { clearInterval(timer); });
+    root.addEventListener('focusin', function () { clearInterval(timer); });
+  }
+});
+
+
+/* ---- demo-only ---- */
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('outlineToggle').addEventListener('change', function (e) {
+  document.body.classList.toggle('show-modules', e.target.checked);
+});
+document.getElementById('demoForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('f3'), err = document.getElementById('emailErr');
+  var first = document.getElementById('f1');
+  err.innerHTML = '';
+  if (!first.value.trim()) { first.focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { err.innerHTML = '<li>Please enter a valid email address.</li>'; email.focus(); return; }
+  this.style.display = 'none';
+  document.getElementById('demoThanks').style.display = 'block';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Module Kit · Landing page
+-->
+{% extends "./layouts/base.html" %}
+
+{# Landing pages hide the main menu so visitors focus on the form. #}
+{% block header %}
+<header class="mk-header">
+  <div class="mk-container mk-header__in">
+    {% module "lp_logo" path="@hubspot/logo" label="Logo" %}
+  </div>
+</header>
+{% endblock header %}
+
+{% block body %}
+{% dnd_area "main" label="Main section" %}
+
+  {% dnd_section %}
+    {% dnd_module path="../modules/hero.module" layout="center" primary_label="Get the guide" secondary_label="" %}{% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {% dnd_section %}
+    {% dnd_module path="../modules/contact-form.module" background="surface" %}{% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {% dnd_section %}
+    {% dnd_module path="../modules/faq-accordion.module" %}{% end_dnd_module %}
+  {% end_dnd_section %}
+
+{% end_dnd_area %}
+{% endblock body %}

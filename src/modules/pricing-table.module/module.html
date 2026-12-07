@@ -1,0 +1,40 @@
+{# Pricing table with optional monthly / yearly switch #}
+{% set bg = module.background %}
+<section class="mk-section mk-pricing{% if bg == 'surface' %} mk-section--surface{% elif bg == 'dark' %} mk-section--dark{% endif %}" data-mk-pricing data-period="monthly">
+  <div class="mk-container">
+    <div class="mk-head">
+      {% if module.eyebrow %}<span class="mk-eyebrow">{{ module.eyebrow }}</span>{% endif %}
+      {% set hl = module.heading_level or "h2" %}<{{ hl }}>{{ module.heading }}</{{ hl }}>
+      {% if module.intro %}<p>{{ module.intro }}</p>{% endif %}
+      {% if module.show_toggle %}
+        <div class="mk-pricing__toggle" role="group" aria-label="Billing period">
+          <button type="button" data-period-btn="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-period-btn="yearly" aria-pressed="false">Yearly {% if module.yearly_note %}<em>{{ module.yearly_note }}</em>{% endif %}</button>
+        </div>
+      {% endif %}
+    </div>
+    <div class="mk-pricing__grid">
+      {% for plan in module.plans %}
+        <article class="mk-plan{% if plan.featured %} mk-plan--featured{% endif %}">
+          {% if plan.featured and plan.badge %}<span class="mk-plan__badge">{{ plan.badge }}</span>{% endif %}
+          <h3>{{ plan.plan_name }}</h3>
+          <p class="mk-plan__desc">{{ plan.description }}</p>
+          <p class="mk-plan__price">
+            {% if module.zero_price_text and not plan.monthly %}
+              <span class="mk-plan__amount">{{ module.zero_price_text }}</span>
+            {% else %}
+              <span class="mk-plan__amount" data-monthly="{{ module.currency }}{{ plan.monthly }}" data-yearly="{{ module.currency }}{{ plan.yearly }}">{{ module.currency }}{{ plan.monthly }}</span>
+              {% if module.price_suffix %}<span class="mk-plan__per">{{ module.price_suffix }}</span>{% endif %}
+            {% endif %}
+          </p>
+          <ul class="mk-plan__features">
+            {% for feature in plan.features|split('\n') %}
+              {% if feature|trim %}<li>{{ feature|trim }}</li>{% endif %}
+            {% endfor %}
+          </ul>
+          <a class="mk-btn {% if plan.featured %}mk-btn--primary{% else %}mk-btn--ghost{% endif %}" href="{{ plan.button_link.url.href }}">{{ plan.button_label }}</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

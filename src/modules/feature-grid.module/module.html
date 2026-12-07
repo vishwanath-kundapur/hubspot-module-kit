@@ -1,0 +1,24 @@
+{# Feature grid #}
+{% set bg = module.background %}
+<section class="mk-section mk-features{% if bg == 'surface' %} mk-section--surface{% elif bg == 'dark' %} mk-section--dark{% endif %}">
+  <div class="mk-container">
+    {% if module.heading %}
+      <div class="mk-head">
+        {% if module.eyebrow %}<span class="mk-eyebrow">{{ module.eyebrow }}</span>{% endif %}
+        <h2>{{ module.heading }}</h2>
+        {% if module.intro %}<p>{{ module.intro }}</p>{% endif %}
+      </div>
+    {% endif %}
+    <ul class="mk-features__grid" style="--mk-cols: {{ module.columns }}">
+      {% for item in module.features %}
+        <li class="mk-feature">
+          <span class="mk-feature__icon">
+            {% icon name="{{ item.icon.name }}" style="{{ item.icon.type }}" unicode="{{ item.icon.unicode }}" icon_set="fontawesome-6.4.2" purpose="decorative" %}
+          </span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
